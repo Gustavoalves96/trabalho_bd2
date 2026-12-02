@@ -1,6 +1,6 @@
 // Banco não relacional do sistema de agiotagem (fictício, trabalho acadêmico).
 // Guarda os dados de formato variável: solicitações (garantias diferentes) e o diário de cobrança.
-// Rodar com: mongosh agiota mongo/setup.js   (no Docker roda sozinho na primeira subida)
+// Rodar com: mongosh agiota mongo/setup.js
 
 // apaga antes para o script poder ser rodado de novo sem erro
 db.solicitacoes.drop();

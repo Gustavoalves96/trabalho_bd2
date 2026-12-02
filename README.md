@@ -23,39 +23,53 @@ PostgreSQL 16. O banco não relacional é o MongoDB 7.
 
 ## Como executar
 
-### 1. Subir os bancos com Docker (recomendado)
+### 1. Criar os bancos (PostgreSQL e MongoDB instalados na máquina)
+
+Com o PostgreSQL e o MongoDB instalados e rodando:
 
 ```bash
-docker compose up -d
-```
-
-Na primeira subida, o PostgreSQL roda sozinho `sql/01_schema.sql` e `sql/02_seed.sql`, e o MongoDB roda `mongo/setup.js`.
-
-> Os scripts de inicialização só rodam quando o volume está vazio. Para recriar os bancos do zero:
-> `docker compose down -v` e depois `docker compose up -d`.
-
-> Se a porta 5432 já estiver ocupada por outro PostgreSQL no seu computador, mude `PG_PORT` no `.env`
-> (por exemplo `PG_PORT=55432`). O `docker-compose.yml` usa essa mesma variável.
-
-### 1 (alternativa). Sem Docker
-
-Com PostgreSQL e MongoDB instalados e rodando:
-
-```bash
-createdb agiota
-psql -d agiota -f sql/01_schema.sql
-psql -d agiota -f sql/02_seed.sql
+createdb -U postgres agiota
+psql -U postgres -d agiota -f sql/01_schema.sql
+psql -U postgres -d agiota -f sql/02_seed.sql
 mongosh agiota mongo/setup.js
 ```
 
-### 2. Rodar a aplicação
+Se `psql` ou `mongosh` não estiverem no PATH:
+
+- **PostgreSQL (pgAdmin):** criar o banco `agiota`, abrir o Query Tool nele e rodar `sql/01_schema.sql` e depois `sql/02_seed.sql`.
+- **MongoDB (Compass):** abrir o shell (mongosh) do Compass, digitar `use agiota` e colar o conteúdo de `mongo/setup.js`.
+
+Os dois scripts podem ser rodados de novo para recriar os bancos do zero: `01_schema.sql` e `setup.js` apagam
+as tabelas/coleções antes de criar (depois do `01_schema.sql`, rodar o `02_seed.sql` de novo).
+
+### 2. Configurar o `.env`
+
+```bash
+copy .env.example .env        # Linux/Mac: cp .env.example .env
+```
+
+Trocar `PG_PASSWORD` pela senha do PostgreSQL da máquina (a escolhida na instalação). Numa instalação padrão o
+usuário é `postgres`:
+
+```env
+PG_HOST=localhost
+PG_PORT=5432
+PG_DB=agiota
+PG_USER=postgres
+PG_PASSWORD=senha_do_postgres
+MONGO_URI=mongodb://localhost:27017
+MONGO_DB=agiota
+```
+
+O MongoDB local normalmente roda sem senha, então `MONGO_URI` fica como está.
+
+### 3. Rodar a aplicação
 
 ```bash
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
 # Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env        # Linux/Mac: cp .env.example .env
 python app/main.py
 ```
 

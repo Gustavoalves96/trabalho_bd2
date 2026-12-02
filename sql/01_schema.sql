@@ -1,6 +1,9 @@
 -- Banco relacional do sistema de agiotagem (fictício, trabalho acadêmico).
 -- Guarda o dinheiro e os vínculos obrigatórios: funcionários, clientes, empréstimos e parcelas.
 
+-- apaga antes para o script poder ser rodado de novo sem erro (depois rodar 02_seed.sql de novo)
+DROP TABLE IF EXISTS parcelas, emprestimos, clientes, funcionarios CASCADE;
+
 CREATE TABLE funcionarios (
     id            SERIAL PRIMARY KEY,
     nome          VARCHAR(100) NOT NULL,

@@ -14,8 +14,8 @@ try:
         host=os.getenv("PG_HOST", "localhost"),
         port=os.getenv("PG_PORT", "5432"),
         dbname=os.getenv("PG_DB", "agiota"),
-        user=os.getenv("PG_USER", "agiota"),
-        password=os.getenv("PG_PASSWORD", "agiota"),
+        user=os.getenv("PG_USER", "postgres"),
+        password=os.getenv("PG_PASSWORD", "postgres"),
         connect_timeout=5,
     )
 except Exception as e:
